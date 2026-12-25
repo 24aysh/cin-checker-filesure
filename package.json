@@ -1,0 +1,23 @@
+{
+  "name": "cin-checker",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -k -n api,web -c green,blue \"npm run dev -w api\" \"npm run dev -w web\"",
+    "build": "npm run build -w web",
+    "start": "concurrently -k -n api,web -c green,blue \"npm run start -w api\" \"npm run start -w web\"",
+    "test": "npm run test -w api",
+    "lint": "npm run lint -w web",
+    "typecheck": "npm run typecheck --workspaces --if-present"
+  },
+  "engines": {
+    "node": ">=20.9"
+  },
+  "devDependencies": {
+    "concurrently": "^10.1.0"
+  }
+}
